@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Custom Portfolio Theme */
+    --color-navy: #1C2541;
+    --color-navy-dark: #0F1923;
+    --color-blue-grey: #5B6B8A;
+    --color-gold: #C8973E;
+    --color-gold-light: #F3E5C2;
+    --color-cream: #FDFBF6;
+    --color-cyan: #7DD3FC;
+    --color-amber: #F59E0B;
+    --color-purple: #C084FC;
+
+    /* Font families */
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* shadcn compatibility */
+    --background: 0 0% 100%;
+    --foreground: 222 30% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 18%;
+    --primary: 222 30% 18%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 40 33% 96%;
+    --secondary-foreground: 222 30% 18%;
+    --muted: 40 33% 96%;
+    --muted-foreground: 218 20% 44%;
+    --accent: 40 50% 51%;
+    --accent-foreground: 222 30% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 30% 88%;
+    --input: 222 30% 88%;
+    --ring: 40 50% 51%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    color: var(--color-navy);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-blue-grey);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-navy);
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy-dark);
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+  }
+
+  /* Frosted glass pill (hero) */
+  .frosted-pill {
+    background: rgba(15, 25, 35, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+  }
+
+  @supports not (backdrop-filter: blur(16px)) {
+    .frosted-pill {
+      background: rgba(15, 25, 35, 0.85);
+    }
+    .glass-card {
+      background: rgba(28, 37, 65, 0.85);
+    }
+  }
+
+  /* Section label mono style */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-blue-grey);
+  }
+
+  /* Navigation link style */
+  .nav-link {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-navy);
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: var(--color-gold);
+  }
+
+  /* Badge bar item */
+  .badge-item {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-cyan);
+    border-left: 2px solid var(--color-gold);
+    padding-left: 12px;
+  }
+
+  /* Pillar card */
+  .pillar-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(28, 37, 65, 0.08);
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pillar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(28, 37, 65, 0.08);
+  }
+
+  /* Case study card */
+  .case-card {
+    background: var(--color-cream);
+    border: 1px solid rgba(28, 37, 65, 0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(28, 37, 65, 0.1);
+  }
+
+  /* GitHub project card */
+  .project-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(28, 37, 65, 0.08);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 8px 32px rgba(28, 37, 65, 0.08);
+  }
+
+  /* Pipeline step pill */
+  .pipeline-step {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 40px;
+    padding: 12px 24px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .pipeline-step:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--color-gold);
+  }
+
+  /* Skill card */
+  .skill-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(28, 37, 65, 0.06);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+
+  /* Credibility card */
+  .cred-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(28, 37, 65, 0.06);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  /* Scrollbar hide for horizontal scroll */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
